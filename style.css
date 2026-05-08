@@ -1,0 +1,94 @@
+body {
+    background-color: bisque;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+main {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 450px;
+    margin: 20px;
+}
+
+h1 {
+    color: rgb(97, 63, 63);
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 12px;
+    margin-bottom: 5px;
+    color: #4a3333;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+
+.input_texto {
+    padding: 10px;
+    border: 1px solid #d3b8ae;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+.input_texto:focus {
+    border-color: rgb(97, 63, 63);
+    box-shadow: 0 0 5px rgba(97, 63, 63, 0.2);
+}
+
+
+#rua, #bairro, #cidade, #estado {
+    background-color: #fcf8f5;
+}
+
+.btn_enviar {
+    margin-top: 25px;
+    padding: 12px;
+    background-color: rgb(97, 63, 63);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn_enviar:hover {
+    background-color: rgb(120, 80, 80);
+}
+
+.btn_enviar:active {
+    transform: scale(0.98);
+}
+
+.mensagem {
+    font-size: 0.85rem;
+    min-height: 1.2rem; 
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 15px;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+}

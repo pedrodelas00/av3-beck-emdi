@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
+    <title>Cadastro de Clientes</title>
+
+    <style>
+        body {
+            background-color: bisque;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: rgb(97, 63, 63);
+            text-align: center;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+        .mensagem {
+            text-align: center;
+            font-weight: bold;
+            margin: 10px 0;
+            color: rgb(100, 58, 58);
+        }
+    </style>
+
+<script>
+    function pesquisarCEP() {
+        const cep = document.getElementById("cep").value.replace(/\D/g, '');
+        const mensagem = document.getElementById("mensagem");
+        mensagem.textContent = "";
+        document.getElementById("rua").value = "";
+        document.getElementById("bairro").value = "";
+        document.getElementById("cidade").value = "";
+        document.getElementById("estado").value = "";
+
+        const validacep = /^[0-9]{8}$/;
+
+        if (validacep.test(cep)) {
+            const link = `https://viacep.com.br/ws/${cep}/json/?callback=preencherEndereco`;
+            const script = document.createElement("script");
+            script.src = link;
+            document.body.appendChild(script);
+        } else {
+            mensagem.textContent = "CEP digitado incorretamente! Use 8 dígitos.";
+            document.getElementById("cep").value = "";
+        }
+    }
+
+    function preencherEndereco(conteudo) {
+        const mensagem = document.getElementById("mensagem");
+
+        if (!("erro" in conteudo)) {
+            document.getElementById("rua").value = conteudo.logradouro || "";
+            document.getElementById("bairro").value = conteudo.bairro || "";
+            document.getElementById("cidade").value = conteudo.localidade || "";
+            document.getElementById("estado").value = conteudo.uf || "";
+        } else {
+            mensagem.textContent = "CEP não encontrado!";
+        }
+    }
+</script>
+</head>
+<body>
+<header></header>
+   
+    <main>
+        <h1>Cadastro de Clientes</h1>
+       
+        <form>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" required class="input_texto">
+            <label for="cpf">CPF:</label>
+            <input type="text" id="cpf" placeholder="000.000.000-00" required class="input_texto">
+            <label for="dt_nasc">Data de nascimento:</label>
+            <input type="date" id="dt_nasc" required class="input_texto">
+            <label for="email">Email:</label>
+            <input type="email" id="email" required class="input_texto">
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" required class="input_texto">
+            <label for="celular">Celular:</label>
+            <input type="tel" id="celular" placeholder="(99) 99999-9999" required class="input_texto">
+            <label for="cep">CEP:</label>
+            <input type="text" id="cep" placeholder="00000-000" maxlength="9"
+                onblur="pesquisarCEP()" required class="input_texto">
+            <label for="rua">Rua:</label>
+            <input type="text" id="rua" required class="input_texto">
+            <label for="numero">Número:</label>
+            <input type="text" id="numero" required class="input_texto">
+            <label for="bairro">Bairro:</label>
+            <input type="text" id="bairro" required class="input_texto">
+            <label for="cidade">Cidade:</label>
+            <input type="text" id="cidade" required class="input_texto">
+            <label for="estado">Estado:</label>
+            <input type="text" id="estado" maxlength="2" required class="input_texto">
+
+            <p id="mensagem" class="mensagem"></p>
+
+            <input type="submit" value="Enviar cadastro" class="btn_enviar">
+        </form>
+    </main>
+
+    <footer></footer>
+</body>
+</html>
